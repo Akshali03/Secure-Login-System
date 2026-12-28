@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dashboard | Secure Login System</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- TOP NAVIGATION -->
+
+        <header class="topbar">
+
+            <a class="brand" href="{{ url_for('home') }}">
+
+                <span class="brand-mark">✦</span>
+
+                SecureSpace<span class="brand-dot">.</span>
+
+            </a>
+
+            <a class="logout-btn" href="{{ url_for('logout') }}">
+
+                Logout
+
+            </a>
+
+        </header>
+
+
+        <!-- DASHBOARD CONTENT -->
+
+        <main class="dashboard">
+
+            <section class="dashboard-hero">
+
+                <span class="dashboard-tag">
+
+                    ● AUTHENTICATED SESSION
+
+                </span>
+
+                <h1>
+
+                    Welcome, {{ user['full_name'] }}.
+
+                </h1>
+
+                <p>
+
+                    You have successfully accessed your
+                    secure account.
+
+                </p>
+
+            </section>
+
+
+            <!-- ACCOUNT INFORMATION -->
+
+            <section class="dashboard-grid">
+
+                <article class="dashboard-card">
+
+                    <span class="dashboard-icon">
+
+                        👤
+
+                    </span>
+
+                    <h3>Full Name</h3>
+
+                    <p>{{ user['full_name'] }}</p>
+
+                </article>
+
+
+                <article class="dashboard-card">
+
+                    <span class="dashboard-icon">
+
+                        ✉
+
+                    </span>
+
+                    <h3>Email Address</h3>
+
+                    <p>{{ user['email'] }}</p>
+
+                </article>
+
+
+                <article class="dashboard-card">
+
+                    <span class="dashboard-icon">
+
+                        🛡
+
+                    </span>
+
+                    <h3>Account Status</h3>
+
+                    <p class="status-active">
+
+                        Authenticated
+
+                    </p>
+
+                </article>
+
+
+                <article class="dashboard-card">
+
+                    <span class="dashboard-icon">
+
+                        🔐
+
+                    </span>
+
+                    <h3>Password Security</h3>
+
+                    <p>Bcrypt Protected</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- SECURITY MESSAGE -->
+
+            <section class="dashboard-security">
+
+                <h3>Security Reminder</h3>
+
+                <p>
+
+                    Never share your password with anyone.
+                    Always logout after using a shared device.
+
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

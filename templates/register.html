@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Register | Secure Login System
+    </title>
+
+
+    <!-- External CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+
+    <!-- Existing Registration JavaScript -->
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+        defer
+    ></script>
+
+</head>
+
+
+<body>
+
+    <div class="page">
+
+        <!-- ==============================
+             TOP NAVIGATION
+        =============================== -->
+
+        <header class="topbar">
+
+            <a
+                class="brand"
+                href="{{ url_for('home') }}"
+            >
+
+                <span
+                    class="brand-mark"
+                    aria-hidden="true"
+                >
+
+                    ✦
+
+                </span>
+
+                SecureSpace<span class="brand-dot">.</span>
+
+            </a>
+
+
+            <a
+                class="top-link"
+                href="{{ url_for('login') }}"
+            >
+
+                Already a member?
+
+                <strong>Sign in</strong>
+
+            </a>
+
+        </header>
+
+
+        <!-- ==============================
+             MAIN REGISTRATION CARD
+        =============================== -->
+
+        <main class="auth-shell register-shell">
+
+
+            <!-- ==============================
+                 LEFT VISUAL SECTION
+            =============================== -->
+
+            <section class="visual-panel">
+
+                <div class="visual-top">
+
+                    <span class="eyebrow">
+
+                        Security by design
+
+                    </span>
+
+                    <h2>
+
+                        Security starts
+
+                        <br>
+
+                        with you.
+
+                    </h2>
+
+                    <p>
+
+                        Create an account with a strong
+                        password and keep your information
+                        safer.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CUSTOM SVG SECURITY SHIELD -->
+
+                <svg
+                    class="shield-art"
+                    viewBox="0 0 240 240"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <defs>
+
+                        <linearGradient
+                            id="shield"
+                            x1="35"
+                            y1="20"
+                            x2="210"
+                            y2="230"
+                            gradientUnits="userSpaceOnUse"
+                        >
+
+                            <stop
+                                stop-color="#a7d5ff"
+                            />
+
+                            <stop
+                                offset=".5"
+                                stop-color="#6495ff"
+                            />
+
+                            <stop
+                                offset="1"
+                                stop-color="#4ee4d0"
+                            />
+
+                        </linearGradient>
+
+
+                        <linearGradient
+                            id="inner"
+                            x1="70"
+                            y1="60"
+                            x2="170"
+                            y2="180"
+                            gradientUnits="userSpaceOnUse"
+                        >
+
+                            <stop
+                                stop-color="#24487d"
+                            />
+
+                            <stop
+                                offset="1"
+                                stop-color="#10233e"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+
+                    <!-- Outer Shield -->
+
+                    <path
+                        d="M120 24
+                           L197 55
+                           V112
+                           C197 163 168 194 120 217
+                           C72 194 43 163 43 112
+                           V55
+                           L120 24Z"
+
+                        fill="#203b63"
+
+                        stroke="url(#shield)"
+
+                        stroke-width="3"
+                    />
+
+
+                    <!-- Inner Shield -->
+
+                    <path
+                        d="M120 42
+                           L180 66
+                           V112
+                           C180 152 158 178 120 198
+                           C82 178 60 152 60 112
+                           V66
+                           L120 42Z"
+
+                        fill="url(#inner)"
+
+                        stroke="#8ebaff"
+
+                        stroke-opacity=".4"
+                    />
+
+
+                    <!-- Lock Body -->
+
+                    <rect
+                        x="93"
+                        y="108"
+                        width="54"
+                        height="43"
+                        rx="10"
+                        fill="#172c4c"
+                        stroke="#8ee8d8"
+                        stroke-width="2.5"
+                    />
+
+
+                    <!-- Lock Handle -->
+
+                    <path
+                        d="M104 108
+                           V94
+                           A16 16 0 0 1 136 94
+                           V108"
+
+                        stroke="#a9ceff"
+
+                        stroke-width="6"
+
+                        stroke-linecap="round"
+                    />
+
+
+                    <!-- Lock Keyhole -->
+
+                    <circle
+                        cx="120"
+                        cy="127"
+                        r="5"
+                        fill="#7ce4d2"
+                    />
+
+                    <path
+                        d="M120 130V137"
+
+                        stroke="#7ce4d2"
+
+                        stroke-width="3"
+
+                        stroke-linecap="round"
+                    />
+
+
+                    <!-- Decorative Security Lines -->
+
+                    <path
+                        d="M79 80L87 77
+                           M153 156L161 151
+                           M80 158L87 162
+                           M152 77L160 80"
+
+                        stroke="#a9ceff"
+
+                        stroke-width="2"
+
+                        stroke-linecap="round"
+                    />
+
+                </svg>
+
+
+                <!-- SECURITY FEATURES -->
+
+                <div class="visual-bottom">
+
+                    <div class="feature">
+
+                        <span>✓</span>
+
+                        Password hashing
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span>✓</span>
+
+                        Protected access
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 RIGHT REGISTRATION SECTION
+            =============================== -->
+
+            <section class="form-panel">
+
+                <div class="form-heading">
+
+                    <h1>
+
+                        Create your account.
+
+                    </h1>
+
+                    <p>
+
+                        Build a safer account in just a
+                        few steps.
+
+                    </p>
+
+                </div>
+
+
+                <!-- SERVER SIDE ERROR -->
+
+                {% if error %}
+
+                    <div
+                        class="alert alert-error"
+                        role="alert"
+                    >
+
+                        {{ error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- SERVER SIDE SUCCESS -->
+
+                {% if success %}
+
+                    <div
+                        class="alert alert-success"
+                        role="status"
+                    >
+
+                        {{ success }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- CLIENT SIDE ERROR -->
+
+                <div
+                    id="clientError"
+                    class="alert alert-error"
+                    role="alert"
+                    hidden
+                ></div>
+
+
+                <!-- ==============================
+                     REGISTRATION FORM
+                =============================== -->
+
+                <form
+                    id="registerForm"
+                    class="auth-form"
+                    action="{{ url_for('register') }}"
+                    method="POST"
+                >
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="field">
+
+                        <label for="full_name">
+
+                            Full name
+
+                        </label>
+
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            placeholder="Your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL ADDRESS -->
+
+                    <div class="field">
+
+                        <label for="email">
+
+                            Email address
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="field">
+
+                        <label for="password">
+
+                            Password
+
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PASSWORD STRENGTH -->
+
+                    <div class="password-strength">
+
+                        <div class="strength-bar">
+
+                            <div
+                                id="strengthBar"
+                                class="strength-fill"
+                            ></div>
+
+                        </div>
+
+                        <span id="strengthText">
+
+                            Password strength: Not entered
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PASSWORD REQUIREMENTS -->
+
+                    <ul class="password-requirements">
+
+                        <li id="reqLength">
+
+                            At least 8 characters
+
+                        </li>
+
+                        <li id="reqUpper">
+
+                            One uppercase letter
+
+                        </li>
+
+                        <li id="reqLower">
+
+                            One lowercase letter
+
+                        </li>
+
+                        <li id="reqNumber">
+
+                            One number
+
+                        </li>
+
+                        <li id="reqSpecial">
+
+                            One special character
+
+                        </li>
+
+                        <li id="reqBytes">
+
+                            Maximum 72 bytes
+
+                        </li>
+
+                    </ul>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="field">
+
+                        <label for="confirm_password">
+
+                            Confirm password
+
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirm_password"
+                                aria-label="Show confirm password"
+                            >
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                        <span id="matchMessage"></span>
+
+                    </div>
+
+
+                    <!-- REGISTER BUTTON -->
+
+                    <button
+                        id="registerBtn"
+                        class="primary-btn"
+                        type="submit"
+                    >
+
+                        Create account
+
+                    </button>
+
+                </form>
+
+
+                <!-- FOOTER LINKS -->
+
+                <div class="form-footer">
+
+                    <p>
+
+                        Already have an account?
+
+                        <a href="{{ url_for('login') }}">
+
+                            Sign in
+
+                        </a>
+
+                    </p>
+
+
+                    <a
+                        class="back"
+                        href="{{ url_for('home') }}"
+                    >
+
+                        ← Back to home
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

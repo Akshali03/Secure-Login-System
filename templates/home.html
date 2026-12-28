@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home | Secure Login System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='home.css') }}">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation Bar -->
+    <nav class="home-nav">
+
+        <a href="{{ url_for('home') }}" class="home-brand">
+            <span class="brand-icon">✦</span>
+            <span>SecureSpace<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="home-nav-links">
+            <a href="{{ url_for('login') }}" class="nav-login">
+                Sign in
+            </a>
+
+            <a href="{{ url_for('register') }}" class="nav-register">
+                Create account
+            </a>
+        </div>
+
+    </nav>
+
+
+    <!-- Main Section -->
+    <main class="home-main">
+
+        <section class="home-hero">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span></span>
+                    SECURITY BY DESIGN
+                </div>
+
+                <h1>
+                    Your digital space.
+                    <span>Protected.</span>
+                </h1>
+
+                <p>
+                    A smarter, safer way to access your account.
+                    Built with secure authentication, encrypted passwords
+                    and protected sessions.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="{{ url_for('register') }}"
+                       class="hero-primary">
+                        Get started <span>→</span>
+                    </a>
+
+                    <a href="{{ url_for('login') }}"
+                       class="hero-secondary">
+                        Sign in
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    <span>✓</span>
+                    Secure. Simple. Built for better protection.
+                </div>
+
+            </div>
+
+
+            <!-- Shield Illustration -->
+            <div class="hero-visual">
+
+                <div class="visual-ring ring-one"></div>
+                <div class="visual-ring ring-two"></div>
+                <div class="visual-ring ring-three"></div>
+
+                <div class="visual-glow"></div>
+
+                <svg class="security-shield"
+                     viewBox="0 0 300 340"
+                     fill="none"
+                     xmlns="http://www.w3.org/2000/svg">
+
+                    <defs>
+                        <linearGradient id="shieldGradient"
+                                        x1="20" y1="0"
+                                        x2="280" y2="340"
+                                        gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#A6C8FF"/>
+                            <stop offset="0.5" stop-color="#6E93FF"/>
+                            <stop offset="1" stop-color="#54E2DA"/>
+                        </linearGradient>
+                    </defs>
+
+                    <path d="M150 15L270 65V155C270 230 222 292 150 325C78 292 30 230 30 155V65L150 15Z"
+                          fill="#132C51"
+                          fill-opacity="0.65"
+                          stroke="url(#shieldGradient)"
+                          stroke-width="4"/>
+
+                    <path d="M150 42L245 82V154C245 217 207 270 150 298C93 270 55 217 55 154V82L150 42Z"
+                          stroke="#5C82BC"
+                          stroke-opacity="0.5"
+                          stroke-width="1.5"/>
+
+                    <path d="M123 151V126C123 91 177 91 177 126V151"
+                          stroke="#A6C8FF"
+                          stroke-width="7"
+                          stroke-linecap="round"/>
+
+                    <rect x="108" y="150"
+                          width="84" height="72"
+                          rx="15"
+                          fill="#173856"
+                          stroke="#76E4D6"
+                          stroke-width="5"/>
+
+                    <circle cx="150" cy="181"
+                            r="7" fill="#76E4D6"/>
+
+                    <path d="M150 187V199"
+                          stroke="#76E4D6"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <path d="M83 119L94 115M206 115L217 119M84 226L94 232M206 232L216 226"
+                          stroke="#9FC5FF"
+                          stroke-width="2.5"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+                <div class="visual-label">
+                    <span></span>
+                    YOUR SECURITY MATTERS
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Feature Cards -->
+        <section class="home-features">
+
+            <article class="feature-card">
+
+                <div class="feature-icon">01</div>
+
+                <h3>Password Encryption</h3>
+
+                <p>
+                    Passwords are protected using secure bcrypt hashing.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">02</div>
+
+                <h3>Secure Sessions</h3>
+
+                <p>
+                    Only authenticated users can access protected pages.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">03</div>
+
+                <h3>Input Validation</h3>
+
+                <p>
+                    Account details are validated before processing.
+                </p>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="home-footer">
+        <p>© 2026 SecureSpace.</p>
+        <p>Secure Login System Project</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Login | Secure Login System
+    </title>
+
+    <!-- External CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="page">
+
+        <!-- ==============================
+             TOP NAVIGATION
+        =============================== -->
+
+        <header class="topbar">
+
+            <a
+                class="brand"
+                href="{{ url_for('home') }}"
+            >
+
+                <span
+                    class="brand-mark"
+                    aria-hidden="true"
+                >
+
+                    ✦
+
+                </span>
+
+                SecureSpace<span class="brand-dot">.</span>
+
+            </a>
+
+
+            <a
+                class="top-link"
+                href="{{ url_for('register') }}"
+            >
+
+                New to SecureSpace?
+
+                <strong>Join now</strong>
+
+            </a>
+
+        </header>
+
+
+        <!-- ==============================
+             MAIN AUTHENTICATION CARD
+        =============================== -->
+
+        <main class="auth-shell login-shell">
+
+
+            <!-- ==============================
+                 LEFT VISUAL SECTION
+            =============================== -->
+
+            <section class="visual-panel">
+
+                <div class="visual-top">
+
+                    <span class="eyebrow">
+
+                        Security by design
+
+                    </span>
+
+                    <h2>
+
+                        Your space.
+
+                        <br>
+
+                        Protected.
+
+                    </h2>
+
+                    <p>
+
+                        A simple, safer way to access your
+                        account and stay in control.
+
+                    </p>
+
+                </div>
+
+
+                <!-- CUSTOM SVG SECURITY SHIELD -->
+
+                <svg
+                    class="shield-art"
+                    viewBox="0 0 240 240"
+                    fill="none"
+                    aria-hidden="true"
+                >
+
+                    <defs>
+
+                        <linearGradient
+                            id="shield"
+                            x1="35"
+                            y1="20"
+                            x2="210"
+                            y2="230"
+                            gradientUnits="userSpaceOnUse"
+                        >
+
+                            <stop
+                                stop-color="#a7d5ff"
+                            />
+
+                            <stop
+                                offset=".5"
+                                stop-color="#6495ff"
+                            />
+
+                            <stop
+                                offset="1"
+                                stop-color="#4ee4d0"
+                            />
+
+                        </linearGradient>
+
+
+                        <linearGradient
+                            id="inner"
+                            x1="70"
+                            y1="60"
+                            x2="170"
+                            y2="180"
+                            gradientUnits="userSpaceOnUse"
+                        >
+
+                            <stop
+                                stop-color="#24487d"
+                            />
+
+                            <stop
+                                offset="1"
+                                stop-color="#10233e"
+                            />
+
+                        </linearGradient>
+
+                    </defs>
+
+
+                    <!-- Outer Shield -->
+
+                    <path
+                        d="M120 24
+                           L197 55
+                           V112
+                           C197 163 168 194 120 217
+                           C72 194 43 163 43 112
+                           V55
+                           L120 24Z"
+
+                        fill="#203b63"
+
+                        stroke="url(#shield)"
+
+                        stroke-width="3"
+                    />
+
+
+                    <!-- Inner Shield -->
+
+                    <path
+                        d="M120 42
+                           L180 66
+                           V112
+                           C180 152 158 178 120 198
+                           C82 178 60 152 60 112
+                           V66
+                           L120 42Z"
+
+                        fill="url(#inner)"
+
+                        stroke="#8ebaff"
+
+                        stroke-opacity=".4"
+                    />
+
+
+                    <!-- Lock Body -->
+
+                    <rect
+                        x="93"
+                        y="108"
+                        width="54"
+                        height="43"
+                        rx="10"
+                        fill="#172c4c"
+                        stroke="#8ee8d8"
+                        stroke-width="2.5"
+                    />
+
+
+                    <!-- Lock Handle -->
+
+                    <path
+                        d="M104 108
+                           V94
+                           A16 16 0 0 1 136 94
+                           V108"
+
+                        stroke="#a9ceff"
+
+                        stroke-width="6"
+
+                        stroke-linecap="round"
+                    />
+
+
+                    <!-- Lock Keyhole -->
+
+                    <circle
+                        cx="120"
+                        cy="127"
+                        r="5"
+                        fill="#7ce4d2"
+                    />
+
+                    <path
+                        d="M120 130V137"
+                        stroke="#7ce4d2"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                    />
+
+
+                    <!-- Decorative Security Lines -->
+
+                    <path
+                        d="M79 80L87 77
+                           M153 156L161 151
+                           M80 158L87 162
+                           M152 77L160 80"
+
+                        stroke="#a9ceff"
+
+                        stroke-width="2"
+
+                        stroke-linecap="round"
+                    />
+
+                </svg>
+
+
+                <!-- SECURITY FEATURE BADGES -->
+
+                <div class="visual-bottom">
+
+                    <div class="feature">
+
+                        <span>✓</span>
+
+                        Password hashing
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <span>✓</span>
+
+                        Protected access
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==============================
+                 RIGHT LOGIN SECTION
+            =============================== -->
+
+            <section class="form-panel">
+
+                <div class="form-heading">
+
+                    <h1>
+                        Welcome back.
+                    </h1>
+
+                    <p>
+
+                        Enter your details to access your
+                        secure account.
+
+                    </p>
+
+                </div>
+
+
+                <!-- FLASK ERROR MESSAGE -->
+
+                {% if error %}
+
+                    <div
+                        class="alert alert-error"
+                        role="alert"
+                    >
+
+                        {{ error }}
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- LOGIN FORM -->
+
+                <form
+                    id="loginForm"
+                    class="auth-form"
+                    action="{{ url_for('login') }}"
+                    method="POST"
+                >
+
+
+                    <!-- EMAIL FIELD -->
+
+                    <div class="field">
+
+                        <label for="email">
+
+                            Email address
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD FIELD -->
+
+                    <div class="field">
+
+                        <label for="password">
+
+                            Password
+
+                        </label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+
+                                Show
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        id="loginBtn"
+                        class="primary-btn"
+                        type="submit"
+                    >
+
+                        Sign in to account
+
+                    </button>
+
+                </form>
+
+
+                <!-- FOOTER LINKS -->
+
+                <div class="form-footer">
+
+                    <p>
+
+                        New here?
+
+                        <a href="{{ url_for('register') }}">
+
+                            Create an account
+
+                        </a>
+
+                    </p>
+
+                    <a
+                        class="back"
+                        href="{{ url_for('home') }}"
+                    >
+
+                        ← Back to home
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==============================
+         LOGIN JAVASCRIPT
+    =============================== -->
+
+    <script>
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const toggleButton =
+            document.querySelector(".toggle-password");
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const loginBtn =
+            document.getElementById("loginBtn");
+
+
+        // Show / Hide Password
+
+        toggleButton.addEventListener(
+            "click",
+            function () {
+
+                const isHidden =
+                    passwordInput.type === "password";
+
+                if (isHidden) {
+
+                    passwordInput.type = "text";
+
+                    toggleButton.textContent = "Hide";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+                } else {
+
+                    passwordInput.type = "password";
+
+                    toggleButton.textContent = "Show";
+
+                    toggleButton.setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+
+                }
+
+            }
+        );
+
+
+        // Login Loading Button
+
+        loginForm.addEventListener(
+            "submit",
+            function () {
+
+                loginBtn.disabled = true;
+
+                loginBtn.textContent =
+                    "Signing in...";
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
